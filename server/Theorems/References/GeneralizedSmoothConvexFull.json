@@ -1,0 +1,138 @@
+{
+  "setup": "LongTails.Setups.GeneralizedSmoothConvexFull",
+  "searched_at": "2026-11-18T15:50:05.858340+00:00",
+  "none_means": "No qualifying prior reference verified; not a proof of novelty.",
+  "proved_results": [
+    {
+      "budget": {
+        "latex": "\\left\\lfloor \\frac{\\sqrt{\\frac{L0 \\cdot R^{2}}{\\varepsilon}} + \\frac{L1 \\cdot R}{\\log\\left(2 + L1 \\cdot R\\right)}}{8388608} \\right\\rfloor_{+}",
+        "oracle": 0,
+        "type": "LongTails.Setups.GeneralizedSmoothConvexFull.spec.Params → ℕ",
+        "value": "fun p => ⌊(√(p.L0 * p.R ^ 2 / p.ε) + p.L1 * p.R / Real.log (2 + p.L1 * p.R)) / 8388608⌋₊"
+      },
+      "budgets": [
+        {
+          "latex": "\\left\\lfloor \\frac{\\sqrt{\\frac{L0 \\cdot R^{2}}{\\varepsilon}} + \\frac{L1 \\cdot R}{\\log\\left(2 + L1 \\cdot R\\right)}}{8388608} \\right\\rfloor_{+}",
+          "oracle": 0,
+          "type": "LongTails.Setups.GeneralizedSmoothConvexFull.spec.Params → ℕ",
+          "value": "fun p => ⌊(√(p.L0 * p.R ^ 2 / p.ε) + p.L1 * p.R / Real.log (2 + p.L1 * p.R)) / 8388608⌋₊"
+        }
+      ],
+      "kind": "lower",
+      "module": "LongTails.Theorems.FullGeneralizedSmoothConvexLowerBound",
+      "namespace": "LongTails.Setups.GeneralizedSmoothConvexFull",
+      "setup": "LongTails.Setups.GeneralizedSmoothConvexFull",
+      "statement": "OracleTemplate.NonConvergence LongTails.Setups.GeneralizedSmoothConvexFull.spec\n  LongTails.Theorems.FullGeneralizedSmoothConvexLowerBound.budget",
+      "theorem": "LongTails.Theorems.FullGeneralizedSmoothConvexLowerBound.result"
+    },
+    {
+      "budget": {
+        "latex": "\\left\\lfloor \\frac{\\sqrt{\\frac{L0 \\cdot R^{2}}{\\varepsilon}} + L1 \\cdot R}{67108864} \\right\\rfloor_{+}",
+        "oracle": 0,
+        "type": "LongTails.Setups.GeneralizedSmoothConvexFull.spec.Params → ℕ",
+        "value": "fun p => ⌊(√(p.L0 * p.R ^ 2 / p.ε) + p.L1 * p.R) / 67108864⌋₊"
+      },
+      "budgets": [
+        {
+          "latex": "\\left\\lfloor \\frac{\\sqrt{\\frac{L0 \\cdot R^{2}}{\\varepsilon}} + L1 \\cdot R}{67108864} \\right\\rfloor_{+}",
+          "oracle": 0,
+          "type": "LongTails.Setups.GeneralizedSmoothConvexFull.spec.Params → ℕ",
+          "value": "fun p => ⌊(√(p.L0 * p.R ^ 2 / p.ε) + p.L1 * p.R) / 67108864⌋₊"
+        }
+      ],
+      "kind": "lower",
+      "module": "LongTails.Theorems.LogFreeGeneralizedSmoothLowerBound",
+      "namespace": "LongTails.Setups.GeneralizedSmoothConvexFull",
+      "setup": "LongTails.Setups.GeneralizedSmoothConvexFull",
+      "statement": "OracleTemplate.NonConvergence LongTails.Setups.GeneralizedSmoothConvexFull.spec\n  LongTails.Theorems.LogFreeGeneralizedSmoothLowerBound.budget",
+      "theorem": "LongTails.Theorems.LogFreeGeneralizedSmoothLowerBound.result"
+    }
+  ],
+  "results": [
+    {
+      "module": "LongTails.Theorems.FullGeneralizedSmoothConvexLowerBound",
+      "theorem": "LongTails.Theorems.FullGeneralizedSmoothConvexLowerBound.result",
+      "references": "- Mikhail Rudomanov, Ivan Fomin, Alexander V. Gasnikov, Fedor S. Stonyakin. [Descending Everest, Part I: Oracle Complexity of Convex Optimization under $(L_0,L_1)$-Smoothness](https://arxiv.org/html/2610.21461v2). 2026 (October preprint; November v2 used). Complexity: $1+N=\\Omega(1+\\sqrt{L_0R^2/\\varepsilon}+L_1R/\\sqrt{\\log(2+L_1R)})$ exact value-and-gradient oracle calls for arbitrary deterministic methods achieving $f(\\hat x)-f^\\star\\le\\varepsilon$, with $L_0,L_1,R>0$, $\\varepsilon\\le L_0R^2$, and worst-case dimension allowed to grow.",
+      "match_status": "related"
+    },
+    {
+      "module": "LongTails.Theorems.LogFreeGeneralizedSmoothLowerBound",
+      "theorem": "LongTails.Theorems.LogFreeGeneralizedSmoothLowerBound.result",
+      "references": "None",
+      "match_status": "none"
+    }
+  ],
+  "catalog": {
+    "problem_class": [
+      {
+        "label": "convex",
+        "details": "Unconstrained minimization of a convex real-valued function on Euclidean space. A global minimizer xstar exists with ‖x0 − xstar‖ ≤ R.",
+        "evidence": "LongTails/Setups/GeneralizedSmoothConvexFull.lean: spec.Instance and spec.admissible; LongTails/Setups/RadiusOnlyGeneralizedSmoothConvex.lean: spec.admissible, ConvexOn and minimizer clauses."
+      }
+    ],
+    "oracle": [
+      {
+        "label": "exact_gradient",
+        "details": "One oracle returns precisely ∇f(x) at any queried point. Gradient uniqueness makes replies independent of history and oracle seed. No function values are supplied. Algorithms may randomize and make unrestricted adaptive queries; budgets count individual gradient calls.",
+        "evidence": "LongTails/Setups/RadiusOnlyGeneralizedSmoothConvex.lean: spec.admissible, HasGradientAt clause; LongTails/Setups/GeneralizedSmoothConvexFull.lean: spec.Query and spec.Reply; LongTails/Template.lean: Algorithm, Setup.allowedAlgorithm, executeWithTrace and Convergence."
+      }
+    ],
+    "distinctive_assumptions": [
+      {
+        "label": "generalized_smoothness",
+        "details": "The gradient map is differentiable everywhere and satisfies ‖D(∇f)(x)‖ ≤ L0 + L1‖∇f(x)‖ globally. L0 > 0 and L1 ≥ 0; continuity of the Hessian is not explicitly required.",
+        "evidence": "LongTails/Setups/RadiusOnlyGeneralizedSmoothConvex.lean: spec.admissible, Differentiable and fderiv clauses; LongTails/Setups/GeneralizedSmoothConvexFull.lean: spec.valid."
+      },
+      {
+        "label": "finite_dimensional",
+        "details": "The ambient space is ℝ^d with its Euclidean norm, where d ≥ ⌈17592186044416·(1 + L1R + √(L0R²/ε))^5⌉.",
+        "evidence": "LongTails/Setups/GeneralizedSmoothConvexFull.lean: Params.x0, spec.Instance and spec.valid."
+      },
+      {
+        "label": "other",
+        "details": "All parameters d, L0, L1, x0, R and ε are public. R > 0 and 0 < ε ≤ L0R²/16. A radius bound is supplied, without an additional bound on the initial objective gap or gradient norm.",
+        "evidence": "LongTails/Setups/GeneralizedSmoothConvexFull.lean: Params, spec.Public, spec.publicInput and spec.valid; LongTails/Setups/RadiusOnlyGeneralizedSmoothConvex.lean: spec.admissible."
+      }
+    ],
+    "accuracy": [
+      {
+        "label": "objective_gap",
+        "details": "Return a point xhat with integrable objective gap satisfying E[f(xhat) − f(xstar)] ≤ ε for some global minimizer xstar. The output need not be a queried point.",
+        "evidence": "LongTails/Setups/GeneralizedSmoothConvexFull.lean: spec.successful; LongTails/Template.lean: Algorithm.output."
+      },
+      {
+        "label": "expected",
+        "details": "Accuracy is in expectation over algorithm and oracle seeds. No almost-sure or high-probability accuracy requirement is imposed.",
+        "evidence": "LongTails/Setups/GeneralizedSmoothConvexFull.lean: spec.successful; LongTails/Template.lean: Convergence, product probability law."
+      }
+    ],
+    "setup_category": {
+      "label": "non_standard",
+      "reason": "The formulation uses gradient-dependent curvature growth and a parameter-dependent large-dimension restriction, alongside a public radius bound and expected objective accuracy."
+    },
+    "schema_version": 2,
+    "proof_status": {
+      "status": "exported_theorem",
+      "theorems": [
+        "LongTails.Theorems.FullGeneralizedSmoothConvexLowerBound.result",
+        "LongTails.Theorems.LogFreeGeneralizedSmoothLowerBound.result"
+      ],
+      "verification": "not_checked_by_catalog"
+    },
+    "literature_status": {
+      "status": "related",
+      "results": [
+        {
+          "module": "LongTails.Theorems.FullGeneralizedSmoothConvexLowerBound",
+          "theorem": "LongTails.Theorems.FullGeneralizedSmoothConvexLowerBound.result",
+          "match_status": "related"
+        },
+        {
+          "module": "LongTails.Theorems.LogFreeGeneralizedSmoothLowerBound",
+          "theorem": "LongTails.Theorems.LogFreeGeneralizedSmoothLowerBound.result",
+          "match_status": "none"
+        }
+      ]
+    }
+  }
+}

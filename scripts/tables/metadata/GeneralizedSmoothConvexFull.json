@@ -1,0 +1,7 @@
+{
+  "contribution": 3,
+  "theorems": {
+    "FullGeneralizedSmoothConvexLowerBound": 2,
+    "LogFreeGeneralizedSmoothLowerBound": 3
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "contribution": 3,
+  "theorems": {
+    "GuardedAffineHessianTransport": 3,
+    "HystereticAffineHessianTransport": 3
+  }
+}

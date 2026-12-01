@@ -1,0 +1,4 @@
+{
+  "setups": ["AdaptivePairedZerothOrder"],
+  "theorems": ["DashaFreeBroadcastDeterministic", "DistributedCurvatureNormalized"]
+}

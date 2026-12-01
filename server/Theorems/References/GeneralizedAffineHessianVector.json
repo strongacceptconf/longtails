@@ -1,0 +1,146 @@
+{
+  "setup": "LongTails.Setups.GeneralizedAffineHessianVector",
+  "searched_at": "2026-11-12T12:00:02.007904+00:00",
+  "none_means": "No qualifying prior reference verified; not a proof of novelty.",
+  "proved_results": [
+    {
+      "budget": {
+        "latex": "\\left\\lceil 2^{100 \\cdot \\frac{p}{p - 1} + 100} \\cdot \\left(1 + \\frac{p}{p - 1}\\right) \\cdot \\left(1 + \\log\\left(2 + \\frac{\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon}{\\varepsilon} + \\frac{\\Delta \\cdot \\left(L0 + \\sigma h + \\left(L1 + \\alpha h\\right) \\cdot \\left(\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon\\right) + \\frac{\\varepsilon}{\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon}\\right)}{\\varepsilon^{2}} + \\left(1 + \\frac{\\sigma g + \\alpha g \\cdot \\left(\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon\\right)}{\\varepsilon}\\right)\\right)\\right)^{\\frac{p}{p - 1} + 1} \\cdot \\left(\\left(1 + \\frac{\\sigma g + \\alpha g \\cdot \\left(\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon\\right)}{\\varepsilon}\\right)^{\\frac{p}{p - 1}} + \\frac{\\Delta \\cdot \\left(L0 + \\sigma h + \\left(L1 + \\alpha h\\right) \\cdot \\left(\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon\\right) + \\frac{\\varepsilon}{\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon}\\right)}{\\varepsilon^{2}} \\cdot \\left(1 + \\frac{\\sigma g + \\alpha g \\cdot \\left(\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon\\right)}{\\varepsilon}\\right)^{\\frac{\\frac{p}{p - 1}}{q}} \\cdot \\left(1 + \\frac{\\sigma g}{\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon} + \\alpha g\\right)^{\\frac{p}{p - 1}}\\right) \\right\\rceil_{+}",
+        "oracle": 0,
+        "type": "LongTails.Setups.GeneralizedAffineHessianVector.spec.Params → ℕ",
+        "value": "fun p =>\n  ⌈2 ^ (100 * (p.p / (p.p - 1)) + 100) * (1 + p.p / (p.p - 1)) *\n        (1 +\n            Real.log\n              (2 + (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε) / p.ε +\n                  p.Δ *\n                      (p.L0 + p.σh + (p.L1 + p.αh) * (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε) +\n                        p.ε / (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε)) /\n                    p.ε ^ 2 +\n                (1 + (p.σg + p.αg * (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε)) / p.ε))) ^\n          (p.p / (p.p - 1) + 1) *\n      ((1 + (p.σg + p.αg * (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε)) / p.ε) ^ (p.p / (p.p - 1)) +\n        p.Δ *\n                (p.L0 + p.σh + (p.L1 + p.αh) * (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε) +\n                  p.ε / (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε)) /\n              p.ε ^ 2 *\n            (1 + (p.σg + p.αg * (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε)) / p.ε) ^ (p.p / (p.p - 1) / p.q) *\n          (1 + p.σg / (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε) + p.αg) ^ (p.p / (p.p - 1)))⌉₊"
+      },
+      "budgets": [
+        {
+          "latex": "\\left\\lceil 2^{100 \\cdot \\frac{p}{p - 1} + 100} \\cdot \\left(1 + \\frac{p}{p - 1}\\right) \\cdot \\left(1 + \\log\\left(2 + \\frac{\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon}{\\varepsilon} + \\frac{\\Delta \\cdot \\left(L0 + \\sigma h + \\left(L1 + \\alpha h\\right) \\cdot \\left(\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon\\right) + \\frac{\\varepsilon}{\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon}\\right)}{\\varepsilon^{2}} + \\left(1 + \\frac{\\sigma g + \\alpha g \\cdot \\left(\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon\\right)}{\\varepsilon}\\right)\\right)\\right)^{\\frac{p}{p - 1} + 1} \\cdot \\left(\\left(1 + \\frac{\\sigma g + \\alpha g \\cdot \\left(\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon\\right)}{\\varepsilon}\\right)^{\\frac{p}{p - 1}} + \\frac{\\Delta \\cdot \\left(L0 + \\sigma h + \\left(L1 + \\alpha h\\right) \\cdot \\left(\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon\\right) + \\frac{\\varepsilon}{\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon}\\right)}{\\varepsilon^{2}} \\cdot \\left(1 + \\frac{\\sigma g + \\alpha g \\cdot \\left(\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon\\right)}{\\varepsilon}\\right)^{\\frac{\\frac{p}{p - 1}}{q}} \\cdot \\left(1 + \\frac{\\sigma g}{\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon} + \\alpha g\\right)^{\\frac{p}{p - 1}}\\right) \\right\\rceil_{+}",
+          "oracle": 0,
+          "type": "LongTails.Setups.GeneralizedAffineHessianVector.spec.Params → ℕ",
+          "value": "fun p =>\n  ⌈2 ^ (100 * (p.p / (p.p - 1)) + 100) * (1 + p.p / (p.p - 1)) *\n        (1 +\n            Real.log\n              (2 + (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε) / p.ε +\n                  p.Δ *\n                      (p.L0 + p.σh + (p.L1 + p.αh) * (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε) +\n                        p.ε / (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε)) /\n                    p.ε ^ 2 +\n                (1 + (p.σg + p.αg * (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε)) / p.ε))) ^\n          (p.p / (p.p - 1) + 1) *\n      ((1 + (p.σg + p.αg * (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε)) / p.ε) ^ (p.p / (p.p - 1)) +\n        p.Δ *\n                (p.L0 + p.σh + (p.L1 + p.αh) * (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε) +\n                  p.ε / (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε)) /\n              p.ε ^ 2 *\n            (1 + (p.σg + p.αg * (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε)) / p.ε) ^ (p.p / (p.p - 1) / p.q) *\n          (1 + p.σg / (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε) + p.αg) ^ (p.p / (p.p - 1)))⌉₊"
+        }
+      ],
+      "module": "LongTails.Theorems.GuardedAffineHessianTransport",
+      "namespace": "LongTails.Setups.GeneralizedAffineHessianVector",
+      "setup": "LongTails.Setups.GeneralizedAffineHessianVector",
+      "statement": "OracleTemplate.Convergence LongTails.Setups.GeneralizedAffineHessianVector.spec\n  OracleTemplate.GuardedAffineHessianTransport.budget",
+      "theorem": "OracleTemplate.GuardedAffineHessianTransport.result"
+    },
+    {
+      "budget": {
+        "latex": "\\left\\lceil 2^{32 \\cdot \\frac{p}{p - 1} + \\frac{16 \\cdot q}{q - 1} + 64} \\cdot \\left(\\frac{p}{p - 1} + 1\\right) \\cdot \\left(1 + \\log\\left(2 + \\left(1 + \\frac{\\sigma g}{\\varepsilon} + \\alpha g\\right) + \\frac{\\Delta \\cdot \\left(L0 + \\sigma h + \\left(L1 + \\alpha h\\right) \\cdot \\left(\\varepsilon + \\frac{\\sigma g}{1 + \\alpha g}\\right)\\right)}{\\varepsilon^{2}} + \\frac{\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon + \\sigma g}{\\varepsilon}\\right)\\right) \\cdot \\left(\\left(1 + \\frac{\\sigma g}{\\varepsilon} + \\alpha g\\right)^{\\frac{p}{p - 1}} + \\frac{\\Delta \\cdot \\left(L0 + \\sigma h + \\left(L1 + \\alpha h\\right) \\cdot \\left(\\varepsilon + \\frac{\\sigma g}{1 + \\alpha g}\\right)\\right)}{\\varepsilon^{2}} \\cdot \\left(\\left(1 + \\frac{\\sigma g}{\\varepsilon} + \\alpha g\\right)^{\\frac{\\frac{p}{p - 1}}{q}} + \\left(1 + \\alpha g\\right)^{2} \\cdot \\left(1 + \\frac{\\sigma g}{\\varepsilon} + \\alpha g\\right)^{\\frac{p}{p - 1} - 2}\\right)\\right) \\right\\rceil_{+}",
+        "oracle": 0,
+        "type": "LongTails.Setups.GeneralizedAffineHessianVector.spec.Params → ℕ",
+        "value": "fun p =>\n  ⌈2 ^ (32 * (p.p / (p.p - 1)) + 16 * p.q / (p.q - 1) + 64) * (p.p / (p.p - 1) + 1) *\n        (1 +\n          Real.log\n            (2 + (1 + p.σg / p.ε + p.αg) + p.Δ * (p.L0 + p.σh + (p.L1 + p.αh) * (p.ε + p.σg / (1 + p.αg))) / p.ε ^ 2 +\n              (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε + p.σg) / p.ε)) *\n      ((1 + p.σg / p.ε + p.αg) ^ (p.p / (p.p - 1)) +\n        p.Δ * (p.L0 + p.σh + (p.L1 + p.αh) * (p.ε + p.σg / (1 + p.αg))) / p.ε ^ 2 *\n          ((1 + p.σg / p.ε + p.αg) ^ (p.p / (p.p - 1) / p.q) +\n            (1 + p.αg) ^ 2 * (1 + p.σg / p.ε + p.αg) ^ (p.p / (p.p - 1) - 2)))⌉₊"
+      },
+      "budgets": [
+        {
+          "latex": "\\left\\lceil 2^{32 \\cdot \\frac{p}{p - 1} + \\frac{16 \\cdot q}{q - 1} + 64} \\cdot \\left(\\frac{p}{p - 1} + 1\\right) \\cdot \\left(1 + \\log\\left(2 + \\left(1 + \\frac{\\sigma g}{\\varepsilon} + \\alpha g\\right) + \\frac{\\Delta \\cdot \\left(L0 + \\sigma h + \\left(L1 + \\alpha h\\right) \\cdot \\left(\\varepsilon + \\frac{\\sigma g}{1 + \\alpha g}\\right)\\right)}{\\varepsilon^{2}} + \\frac{\\sqrt{L0 \\cdot \\Delta} + L1 \\cdot \\Delta + \\varepsilon + \\sigma g}{\\varepsilon}\\right)\\right) \\cdot \\left(\\left(1 + \\frac{\\sigma g}{\\varepsilon} + \\alpha g\\right)^{\\frac{p}{p - 1}} + \\frac{\\Delta \\cdot \\left(L0 + \\sigma h + \\left(L1 + \\alpha h\\right) \\cdot \\left(\\varepsilon + \\frac{\\sigma g}{1 + \\alpha g}\\right)\\right)}{\\varepsilon^{2}} \\cdot \\left(\\left(1 + \\frac{\\sigma g}{\\varepsilon} + \\alpha g\\right)^{\\frac{\\frac{p}{p - 1}}{q}} + \\left(1 + \\alpha g\\right)^{2} \\cdot \\left(1 + \\frac{\\sigma g}{\\varepsilon} + \\alpha g\\right)^{\\frac{p}{p - 1} - 2}\\right)\\right) \\right\\rceil_{+}",
+          "oracle": 0,
+          "type": "LongTails.Setups.GeneralizedAffineHessianVector.spec.Params → ℕ",
+          "value": "fun p =>\n  ⌈2 ^ (32 * (p.p / (p.p - 1)) + 16 * p.q / (p.q - 1) + 64) * (p.p / (p.p - 1) + 1) *\n        (1 +\n          Real.log\n            (2 + (1 + p.σg / p.ε + p.αg) + p.Δ * (p.L0 + p.σh + (p.L1 + p.αh) * (p.ε + p.σg / (1 + p.αg))) / p.ε ^ 2 +\n              (√(p.L0 * p.Δ) + p.L1 * p.Δ + p.ε + p.σg) / p.ε)) *\n      ((1 + p.σg / p.ε + p.αg) ^ (p.p / (p.p - 1)) +\n        p.Δ * (p.L0 + p.σh + (p.L1 + p.αh) * (p.ε + p.σg / (1 + p.αg))) / p.ε ^ 2 *\n          ((1 + p.σg / p.ε + p.αg) ^ (p.p / (p.p - 1) / p.q) +\n            (1 + p.αg) ^ 2 * (1 + p.σg / p.ε + p.αg) ^ (p.p / (p.p - 1) - 2)))⌉₊"
+        }
+      ],
+      "module": "LongTails.Theorems.HystereticAffineHessianTransport",
+      "namespace": "LongTails.Setups.GeneralizedAffineHessianVector",
+      "setup": "LongTails.Setups.GeneralizedAffineHessianVector",
+      "statement": "OracleTemplate.Convergence LongTails.Setups.GeneralizedAffineHessianVector.spec\n  OracleTemplate.HystereticAffineHessianTransport.budget",
+      "theorem": "OracleTemplate.HystereticAffineHessianTransport.result"
+    }
+  ],
+  "results": [
+    {
+      "module": "LongTails.Theorems.GuardedAffineHessianTransport",
+      "theorem": "OracleTemplate.GuardedAffineHessianTransport.result",
+      "references": "None",
+      "match_status": "none"
+    },
+    {
+      "module": "LongTails.Theorems.HystereticAffineHessianTransport",
+      "theorem": "OracleTemplate.HystereticAffineHessianTransport.result",
+      "references": "None",
+      "match_status": "none"
+    }
+  ],
+  "catalog": {
+    "problem_class": [
+      {
+        "label": "nonconvex",
+        "details": "Unconstrained minimization on R^d; nonconvex objectives are permitted. The gradient is continuously differentiable, and there exists a global lower bound m with f(x0)-m≤Δ. A minimizer need not exist.",
+        "evidence": "LongTails/Setups/GeneralizedAffineHessianVector.lean: spec.admissible, Space"
+      }
+    ],
+    "oracle": [
+      {
+        "label": "stochastic_gradient",
+        "details": "An independent fresh seed supplies an unbiased gradient g(x), with E‖g(x)-∇f(x)‖^p≤σg^p+αg^p‖∇f(x)‖^p. Queries do not expose the seed or permit its reuse.",
+        "evidence": "LongTails/Setups/GeneralizedAffineHessianVector.lean: spec.Query, spec.admissible oracle answer, IID and gradient moment clauses"
+      },
+      {
+        "label": "other",
+        "details": "Unbiased stochastic Hessian-vector products h(x,v), with E‖h(x,v)-∇²f(x)v‖^q≤(σh^q+αh^q‖∇f(x)‖^q)‖v‖^q. Each query requests either one gradient or one Hessian-vector product; both consume the same fixed total oracle budget.",
+        "evidence": "LongTails/Setups/GeneralizedAffineHessianVector.lean: spec.Query and spec.admissible; LongTails/Template.lean: executeWithTrace, Convergence"
+      }
+    ],
+    "distinctive_assumptions": [
+      {
+        "label": "generalized_smoothness",
+        "details": "‖∇²f(x)‖op≤L0+L1‖∇f(x)‖ everywhere, with L0,L1≥0; no Lipschitz Hessian assumption.",
+        "evidence": "LongTails/Setups/GeneralizedAffineHessianVector.lean: spec.valid and spec.admissible Hessian norm clause"
+      },
+      {
+        "label": "heavy_tailed_noise",
+        "details": "Separate exponents 1<p≤2 and 1<q≤2 control gradient and Hessian-vector central moments. Their scales may grow with the gradient norm through αg and αh; finite variance is not required when the corresponding exponent is below two. All noise coefficients are nonnegative.",
+        "evidence": "LongTails/Setups/GeneralizedAffineHessianVector.lean: spec.valid and spec.admissible moment clauses"
+      },
+      {
+        "label": "finite_dimensional",
+        "details": "Euclidean space R^d with its Euclidean norm.",
+        "evidence": "LongTails/Setups/GeneralizedAffineHessianVector.lean: Params.d and Space"
+      },
+      {
+        "label": "other",
+        "details": "Oracle seeds are independent and identically distributed across calls. All Params, including dimension, initial point, accuracy, moment exponents, smoothness and noise bounds, and Δ, are public; f and the oracle distributions are hidden.",
+        "evidence": "LongTails/Setups/GeneralizedAffineHessianVector.lean: spec.Public, spec.publicInput, spec.admissible IID; LongTails/Setups/StochasticGeneralizedSmoothAndConvex.lean: IID"
+      }
+    ],
+    "accuracy": [
+      {
+        "label": "gradient_norm",
+        "details": "Output is a measurable point X in R^d with integrable ‖∇f(X)‖ and E‖∇f(X)‖≤ε, ε>0.",
+        "evidence": "LongTails/Setups/GeneralizedAffineHessianVector.lean: spec.successful and spec.valid"
+      },
+      {
+        "label": "expected",
+        "details": "Expectation includes algorithm randomness and the independent oracle sequence; execution uses a fixed upper budget counting all gradient and Hessian-vector calls.",
+        "evidence": "LongTails/Setups/GeneralizedAffineHessianVector.lean: spec.successful; LongTails/Template.lean: Convergence and executeWithTrace"
+      }
+    ],
+    "setup_category": {
+      "label": "non_standard",
+      "reason": "Combines generalized smoothness with separate heavy-tail exponents and gradient-dependent moment scales for independent stochastic gradient and Hessian-vector observations."
+    },
+    "schema_version": 2,
+    "proof_status": {
+      "status": "exported_theorem",
+      "theorems": [
+        "OracleTemplate.GuardedAffineHessianTransport.result",
+        "OracleTemplate.HystereticAffineHessianTransport.result"
+      ],
+      "verification": "not_checked_by_catalog"
+    },
+    "literature_status": {
+      "status": "unresolved_comparison",
+      "results": [
+        {
+          "module": "LongTails.Theorems.GuardedAffineHessianTransport",
+          "theorem": "OracleTemplate.GuardedAffineHessianTransport.result",
+          "match_status": "none"
+        },
+        {
+          "module": "LongTails.Theorems.HystereticAffineHessianTransport",
+          "theorem": "OracleTemplate.HystereticAffineHessianTransport.result",
+          "match_status": "none"
+        }
+      ]
+    }
+  }
+}
